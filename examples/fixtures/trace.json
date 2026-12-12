@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "consumer": "acme-agent-platform",
+    "note": "消费侧历史调用轨迹。report-agent 只用 list_invoices 与 get_user_profile，是静态依赖与动态依赖分离的演示。"
+  },
+  "calls": [
+    { "id": "c01", "tool": "create_refund", "agent": "finance-agent", "at": "2026-12-08T09:12:04Z", "args": { "order_id": "ord-8812", "amount": 120, "reason": "customer" } },
+    { "id": "c02", "tool": "create_refund", "agent": "finance-agent", "at": "2026-12-08T10:41:55Z", "args": { "order_id": "ord-8813", "amount": 89.5, "reason": "quality" } },
+    { "id": "c03", "tool": "create_refund", "agent": "support-agent", "at": "2026-12-08T14:03:19Z", "args": { "order_id": "ord-9001", "amount": 240, "reason": "duplicate" } },
+    { "id": "c04", "tool": "create_refund", "agent": "support-agent", "at": "2026-12-09T08:22:41Z", "args": { "order_id": "ord-9002", "amount": 15, "reason": "other" } },
+
+    { "id": "c05", "tool": "search_orders", "agent": "support-agent", "at": "2026-12-09T09:00:12Z", "args": { "keyword": "ord-2026", "scope": "user" } },
+    { "id": "c06", "tool": "search_orders", "agent": "support-agent", "at": "2026-12-09T09:01:03Z", "args": { "keyword": "ord-2027", "scope": "all", "limit": 100 } },
+    { "id": "c07", "tool": "search_orders", "agent": "finance-agent", "at": "2026-12-09T11:30:00Z", "args": { "keyword": "refund", "channel": "user", "limit": 50 } },
+    { "id": "c08", "tool": "search_orders", "agent": "finance-agent", "at": "2026-12-09T11:31:47Z", "args": { "keyword": "invoice", "scope": "system" } },
+    { "id": "c18", "tool": "search_orders", "agent": "report-agent", "at": "2026-12-09T16:45:30Z", "args": { "keyword": "note", "channel": "all", "limit": 20 } },
+
+    { "id": "c09", "tool": "list_invoices", "agent": "report-agent", "at": "2026-12-09T10:00:00Z", "args": { "status": "issued", "limit": 20 } },
+    { "id": "c10", "tool": "list_invoices", "agent": "report-agent", "at": "2026-12-09T10:00:20Z", "args": { "status": "issued", "limit": 50 } },
+    { "id": "c11", "tool": "list_invoices", "agent": "finance-agent", "at": "2026-12-09T13:15:09Z", "args": { "status": "paid" } },
+    { "id": "c12", "tool": "list_invoices", "agent": "report-agent", "at": "2026-12-09T10:01:02Z", "args": { "status": "draft" } },
+    { "id": "c17", "tool": "list_invoices", "agent": "report-agent", "at": "2026-12-09T16:46:01Z", "args": { "status": "void" } },
+
+    { "id": "c13", "tool": "get_user_profile", "agent": "support-agent", "at": "2026-12-09T14:10:00Z", "args": { "user_id": "u-77" } },
+    { "id": "c14", "tool": "get_user_profile", "agent": "support-agent", "at": "2026-12-09T14:10:31Z", "args": { "user_id": "u-78" } },
+    { "id": "c15", "tool": "get_user_profile", "agent": "report-agent", "at": "2026-12-09T16:47:10Z", "args": { "user_id": "u-90" } },
+
+    { "id": "c16", "tool": "legacy_export", "agent": "report-agent", "at": "2026-12-09T17:00:00Z", "args": { "from": "2026-01-01", "to": "2026-12-01" } }
+  ]
+}

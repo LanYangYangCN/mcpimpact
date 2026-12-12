@@ -1,0 +1,46 @@
+{
+  "name": "mcpimpact",
+  "version": "0.2.0",
+  "description": "MCP 消费侧影响分析器 —— 算出「server 升版后，我实际用到的哪些调用会坏、坏在哪、怎么改」，并用多方签名审批账本做 CI 门禁",
+  "type": "module",
+  "main": "src/index.mjs",
+  "bin": {
+    "mcpimpact": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.mjs",
+    "demo:gate": "node examples/demo-gate.mjs",
+    "check:sync": "node scripts/check-rules-sync.mjs",
+    "lint": "node --check src/index.mjs && node --check src/cli.mjs && node --check src/impact.mjs && node --check src/ledger.mjs && node --check src/lockfile.mjs && node --check src/gate.mjs && node --check src/gate-report.mjs && node --check src/registry.mjs && node --check scripts/check-rules-sync.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "schema",
+    "breaking-change",
+    "consumer",
+    "impact-analysis",
+    "contract",
+    "agent",
+    "ci",
+    "approval",
+    "ledger",
+    "ed25519",
+    "gate"
+  ],
+  "license": "MIT",
+  "files": [
+    "src",
+    "examples",
+    "scripts",
+    "README.md",
+    "ARCHITECTURE.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "devDependencies": {}
+}

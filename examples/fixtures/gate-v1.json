@@ -1,0 +1,119 @@
+{
+  "serverInfo": {
+    "name": "acme-pay-mcp",
+    "version": "2.3.0"
+  },
+  "tools": [
+    {
+      "name": "create_refund",
+      "description": "为已支付订单创建退款申请。amount 为退款金额（元），最多可退订单实付金额。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "订单号（UUID）"
+          },
+          "amount": {
+            "type": "number",
+            "description": "退款金额（元）"
+          },
+          "reason": {
+            "type": "string",
+            "description": "退款原因",
+            "enum": [
+              "customer",
+              "duplicate",
+              "quality",
+              "other"
+            ]
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "是否通知客户",
+            "default": true
+          }
+        },
+        "required": [
+          "order_id",
+          "amount"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "search_orders",
+      "description": "按条件搜索订单。只读，不会修改任何数据。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "订单状态",
+            "enum": [
+              "paid",
+              "shipped",
+              "done"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "返回条数",
+            "default": 20
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "export_report",
+      "description": "导出对账单 CSV。只读，不会修改任何数据。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "月份 YYYY-MM"
+          }
+        },
+        "required": [
+          "month"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "legacy_refund",
+      "description": "旧版退款接口（已废弃）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false
+      }
+    }
+  ]
+}

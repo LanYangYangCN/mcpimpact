@@ -1,0 +1,111 @@
+{
+  "serverInfo": {
+    "name": "acme-pay-mcp",
+    "version": "2.4.0"
+  },
+  "tools": [
+    {
+      "name": "create_refund",
+      "description": "为已支付订单创建退款申请。amount 为退款金额（分），最多可退订单实付金额。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "description": "订单号（UUID）" },
+          "amount": { "type": "number", "description": "退款金额（分）" },
+          "reason": {
+            "type": "string",
+            "description": "退款原因",
+            "enum": ["customer", "duplicate", "quality", "other"]
+          },
+          "notify": { "type": "boolean", "description": "是否通知客户", "default": false }
+        },
+        "required": ["order_id", "amount"]
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false }
+    },
+    {
+      "name": "search_orders",
+      "description": "按条件搜索订单。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": { "type": "string", "description": "搜索关键词" },
+          "channel": {
+            "type": "string",
+            "description": "搜索范围",
+            "enum": ["user", "system", "all"]
+          },
+          "page": { "type": "integer", "description": "页码", "default": 1 },
+          "limit": { "type": "integer", "description": "单次返回上限", "default": 50 }
+        },
+        "required": ["keyword", "limit"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "list_invoices",
+      "description": "列出发票。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "发票状态",
+            "enum": ["draft", "issued", "void"]
+          },
+          "limit": { "type": "integer", "description": "返回条数", "default": 20 }
+        }
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "get_user_profile",
+      "description": "获取用户资料。同时会更新用户的最后登录时间。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": { "type": "string", "description": "用户 ID" }
+        },
+        "required": ["user_id"]
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false }
+    },
+    {
+      "name": "batch_refund",
+      "description": "批量创建退款申请。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "退款条目列表",
+            "items": {
+              "type": "object",
+              "properties": {
+                "order_id": { "type": "string" },
+                "amount": { "type": "number", "description": "退款金额（分）" }
+              },
+              "required": ["order_id", "amount"]
+            }
+          },
+          "dry_run": { "type": "boolean", "description": "只演练不执行", "default": true }
+        },
+        "required": ["items"]
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": true }
+    },
+    {
+      "name": "sync_inventory",
+      "description": "同步库存快照到数据仓库。本消费方从未调用过该工具。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku": { "type": "string", "description": "商品编码" },
+          "warehouse_id": { "type": "string", "description": "仓库 ID" }
+        },
+        "required": ["warehouse_id"]
+      },
+      "annotations": { "readOnlyHint": true }
+    }
+  ]
+}

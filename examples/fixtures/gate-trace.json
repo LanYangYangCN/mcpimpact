@@ -1,0 +1,35 @@
+{
+  "calls": [
+    {
+      "id": "c1",
+      "tool": "create_refund",
+      "args": {
+        "order_id": "o-1",
+        "amount": 120,
+        "reason": "customer"
+      },
+      "agent": "refund-bot",
+      "at": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "c2",
+      "tool": "create_refund",
+      "args": {
+        "order_id": "o-2",
+        "amount": 4500,
+        "reason": "duplicate"
+      },
+      "agent": "refund-bot",
+      "at": "2026-12-01T10:05:00Z"
+    },
+    {
+      "id": "c3",
+      "tool": "search_orders",
+      "args": {
+        "status": "paid"
+      },
+      "agent": "support-bot",
+      "at": "2026-12-01T10:10:00Z"
+    }
+  ]
+}
